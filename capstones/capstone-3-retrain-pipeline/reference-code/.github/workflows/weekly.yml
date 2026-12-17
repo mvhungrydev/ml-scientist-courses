@@ -1,0 +1,48 @@
+name: weekly-retrain
+on:
+  schedule:
+    - cron: "17 6 * * 1"          # Mondays 06:17 UTC: after the weekend's sales have landed
+  workflow_dispatch:               # plus a manual "Run workflow" button
+    inputs:
+      as_of:
+        description: "As-of date (YYYY-MM-DD); default today"
+        required: false
+
+concurrency: weekly-retrain        # never two runs at once: they would race on the registry
+
+permissions:
+  id-token: write                  # for OIDC: GitHub assumes an AWS role, no stored keys
+  contents: read
+
+jobs:
+  retrain:
+    runs-on: ubuntu-latest
+    env:
+      STATE: s3://${{ vars.STATE_BUCKET }}/retrain
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: us-east-1
+      - name: Restore state (lake, MLflow database and artifacts, source)
+        run: aws s3 sync "$STATE" . --only-show-errors
+      - name: Run the pipeline
+        run: |
+          AS_OF="${{ inputs.as_of }}"
+          retrain run --as-of "${AS_OF:-$(date -u +%F)}" | tee report.json
+      - name: Save state
+        if: always()
+        run: aws s3 sync . "$STATE" --exclude "*" --include "data/*" --include "source/*" --only-show-errors
+      - name: Fail on data problems or alerts
+        run: |
+          python - <<'PY'
+          import json, sys
+          r = json.load(open("report.json"))
+          if r["status"] != "ok" or r.get("alert"):
+              print("::error::", r.get("problems") or r.get("alert")); sys.exit(1)
+          PY

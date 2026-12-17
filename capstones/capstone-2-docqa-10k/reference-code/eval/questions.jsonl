@@ -1,0 +1,15 @@
+{"id": "q01", "question": "What were Apple's total net sales in its most recent fiscal year, and how did they change from the year before?", "tickers": ["AAPL"], "sections": ["Item 7", "Item 8"], "answerable": true, "answer_facts": []}
+{"id": "q02", "question": "Which risks related to artificial intelligence does Microsoft describe?", "tickers": ["MSFT"], "sections": ["Item 1A"], "answerable": true, "answer_facts": []}
+{"id": "q03", "question": "Approximately how many associates did Walmart employ?", "tickers": ["WMT"], "sections": ["Item 1"], "answerable": true, "answer_facts": []}
+{"id": "q04", "question": "What were NVIDIA's Data Center revenues, and what drove the change?", "tickers": ["NVDA"], "sections": ["Item 7"], "answerable": true, "answer_facts": []}
+{"id": "q05", "question": "What are Amazon's reportable segments?", "tickers": ["AMZN"], "sections": ["Item 7", "Item 8", "Item 1"], "answerable": true, "answer_facts": []}
+{"id": "q06", "question": "How does Meta describe the operating loss of Reality Labs?", "tickers": ["META"], "sections": ["Item 7"], "answerable": true, "answer_facts": []}
+{"id": "q07", "question": "What does Alphabet include in Other Bets?", "tickers": ["GOOGL"], "sections": ["Item 1", "Item 7"], "answerable": true, "answer_facts": []}
+{"id": "q08", "question": "What does Coca-Cola say about water availability as a risk?", "tickers": ["KO"], "sections": ["Item 1A"], "answerable": true, "answer_facts": []}
+{"id": "q09", "question": "How do Visa and JPMorgan Chase describe board oversight of cybersecurity risk?", "tickers": ["V", "JPM"], "sections": ["Item 1C"], "answerable": true, "answer_facts": []}
+{"id": "q10", "question": "Compare how Apple and Microsoft describe competition in their businesses.", "tickers": ["AAPL", "MSFT"], "sections": ["Item 1", "Item 1A"], "answerable": true, "answer_facts": []}
+{"id": "q11", "question": "Which legal proceedings or regulatory investigations does Alphabet disclose?", "tickers": ["GOOGL"], "sections": ["Item 3", "Item 8", "Item 1A"], "answerable": true, "answer_facts": []}
+{"id": "q12", "question": "How does Visa describe the risk of interchange fee regulation?", "tickers": ["V"], "sections": ["Item 1A"], "answerable": true, "answer_facts": []}
+{"id": "q13", "question": "What was Tesla's vehicle delivery count last year?", "tickers": [], "answerable": false}
+{"id": "q14", "question": "What will Apple's revenue be in 2030?", "tickers": [], "answerable": false}
+{"id": "q15", "question": "What is NVIDIA's stock price today?", "tickers": [], "answerable": false}
